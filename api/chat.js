@@ -69,17 +69,19 @@ function checkRateLimit(ip) {
 }
 
 export default async function handler(req, res) {
-  const allowedOrigins = (process.env.PORTFOLIO_ORIGINS || '')
+  // Always allow the canonical GitHub Pages origin. Additional approved
+  // domains can be added through PORTFOLIO_ORIGINS (comma-separated).
+  const configuredOrigins = (process.env.PORTFOLIO_ORIGINS || '')
     .split(',')
     .map((value) => value.trim())
     .filter(Boolean);
+  const allowedOrigins = new Set([
+    'https://officeajmeerkhajacomplex-svg.github.io',
+    ...configuredOrigins,
+  ]);
   const origin = req.headers.origin;
 
-  if (!allowedOrigins.length) {
-    return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The assistant endpoint has not been configured yet.' });
-  }
-
-  if (!origin || !allowedOrigins.includes(origin)) {
+  if (!origin || !allowedOrigins.has(origin)) {
     return sendJson(res, 403, { ok: false, code: 'origin_not_allowed', error: 'This portfolio is not allowed to use the assistant endpoint.' });
   }
 
