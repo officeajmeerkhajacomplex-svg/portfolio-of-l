@@ -1,4 +1,4 @@
-const MODEL = 'openai/gpt-6-astra';
+const MODEL = 'openrouter/free';
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_HISTORY = 12;
 const RATE_LIMIT = 12;
@@ -99,9 +99,9 @@ export default async function handler(req, res) {
     return sendJson(res, 405, { ok: false, code: 'method_not_allowed', error: 'Use POST to send a chat message.' });
   }
 
-  const apiKey = process.env.AI_GATEWAY_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
-    return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The AI Gateway key has not been configured on the server.' });
+    return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The OpenRouter API key has not been configured on the server.' });
   }
 
   const messages = getMessages(req.body);
@@ -116,11 +116,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+    const upstream = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + apiKey,
         'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://officeajmeerkhajacomplex-svg.github.io',
+        'X-Title': 'LIYAQAT Portfolio Assistant',
       },
       body: JSON.stringify({
         model: MODEL,
@@ -131,9 +133,9 @@ export default async function handler(req, res) {
     });
 
     if (!upstream.ok) {
-      if (upstream.status === 429) return sendJson(res, 429, { ok: false, code: 'busy', error: 'The guide is a little busy right now. Please try again shortly.' });
-      if (upstream.status === 402) return sendJson(res, 402, { ok: false, code: 'credits', error: 'The AI service has run out of credits. Please try again later.' });
-      if (upstream.status === 401 || upstream.status === 403) return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The AI service rejected its server credentials. Please check the AI Gateway key.' });
+      if (upstream.status === 429) return sendJson(res, 429, { ok: false, code: 'rate_limited', error: 'The free AI service has reached its request limit. Please try again later.' });
+      if (upstream.status === 402) return sendJson(res, 503, { ok: false, code: 'free_model_unavailable', error: 'The free AI route is temporarily unavailable for this account. Please try again later.' });
+      if (upstream.status === 401 || upstream.status === 403) return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The AI service rejected its server credentials. Please check the OpenRouter key.' });
       return sendJson(res, 502, { ok: false, code: 'upstream_error', error: 'The guide could not answer just now. Please try again.' });
     }
 
