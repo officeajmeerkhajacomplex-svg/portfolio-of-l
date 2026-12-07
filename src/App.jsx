@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Header, Footer, ScrollToTop, ScrollProgress } from './components/SiteLayout';
 import PageTransition from './components/PageTransition';
 import CustomCursor from './components/CustomCursor';
+import PortfolioAIWidget from './components/PortfolioAIWidget';
 import { projects } from './data';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -98,6 +99,7 @@ export default function App() {
         </AnimatePresence>
         <Footer />
       </div>
+      {!showIntro && <PortfolioAIWidget />}
       {showIntro && (
         <Suspense fallback={null}>
           <IntroLoader onComplete={finishIntro} />

@@ -41,6 +41,8 @@ jobs:
 
       - name: Build Vite site and direct route entries
         run: npm run build
+        env:
+          VITE_LIYAQAT_AI_ENDPOINT: ${{ vars.LIYAQAT_AI_ENDPOINT }}
 
       - name: Keep a fallback for unknown routes
         run: cp dist/index.html dist/404.html
