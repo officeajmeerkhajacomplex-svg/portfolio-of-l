@@ -4,7 +4,7 @@ export const siteConfig = {
   email: 'liyaqathaleef404@gmail.com',
   availability: 'Open to select projects',
   location: 'Available worldwide · Based in India',
-  instagram: 'https://www.instagram.com/liyaqat.__/',
+  instagram: 'https://www.instagram.com/liyaqat._/',
   linkedin: '',
   behance: '',
 };
