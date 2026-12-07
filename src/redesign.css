@@ -1686,3 +1686,48 @@ html.has-smooth-cursor [contenteditable="true"] {
     aspect-ratio: 1.12;
   }
 }
+
+
+/* Contact social profile: a quiet account link, not a second contact CTA. */
+.redesign-contact-page .contact-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 27px;
+}
+.redesign-contact-page .contact-social__label {
+  color: var(--quiet-ink);
+  font: 8px var(--mono-face);
+  letter-spacing: .1em;
+}
+.redesign-contact-page .contact-social__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 39px;
+  padding: 0 13px;
+  color: var(--muted-ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  font-size: 10px;
+  transition: color .22s ease, border-color .22s ease, background .22s ease, transform .22s ease;
+}
+.redesign-contact-page .contact-social__link svg:first-child { color: var(--coral-deep); }
+.redesign-contact-page .contact-social__link svg:last-child { color: var(--quiet-ink); }
+.redesign-contact-page .contact-social__link:hover {
+  color: var(--ink);
+  border-color: var(--coral-deep);
+  background: rgba(255,98,77,.055);
+  transform: translateY(-1px);
+}
+html.dark .redesign-contact-page .contact-social__link {
+  color: var(--muted-ink);
+  border-color: var(--rule-strong);
+}
+html.dark .redesign-contact-page .contact-social__link:hover {
+  color: var(--ink);
+  border-color: var(--coral);
+  background: rgba(255,113,93,.08);
+}
